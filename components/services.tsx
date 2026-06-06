@@ -18,7 +18,6 @@ import {
   ChevronUp,
 } from "lucide-react"
 import { useContactPopup } from "@/hooks/use-contact-popup"
-import Link from "next/link"
 
 const services = [
   {
@@ -26,6 +25,9 @@ const services = [
     icon: Code,
     title: "Web Development",
     description: "Custom websites and web applications built with modern technologies",
+    headline: "Website Design & Branding Services",
+    details:
+      "Global ServiceX builds lightning-fast, SEO-ready websites plus cohesive branding systems that keep your Roorkee business memorable across every channel. Expect WCAG-friendly layouts, reusable UI components, and campaign assets that carry the same voice from social media to print.",
     gradient: "from-blue-500 to-blue-600",
     bgColor: "bg-blue-50",
     iconColor: "text-blue-600",
@@ -44,6 +46,9 @@ const services = [
     icon: Smartphone,
     title: "App Development",
     description: "Native and cross-platform mobile applications for iOS and Android",
+    headline: "App Development & Custom Software Solutions",
+    details:
+      "Global ServiceX plans product strategy, UX, and engineering together so your mobile apps and software launches are smooth. We’ve delivered e-commerce platforms, service booking tools, CRM/ERP extensions, workflow automation, and analytics dashboards that stay scalable, secure, and compliant.",
     gradient: "from-green-500 to-green-600",
     bgColor: "bg-green-50",
     iconColor: "text-green-600",
@@ -62,6 +67,9 @@ const services = [
     icon: Settings,
     title: "Software Solutions",
     description: "Custom software development and enterprise solutions",
+    headline: "Automation & AI Solutions",
+    details:
+      "Global ServiceX engineers automation, AI copilots, and internal tools that eliminate repetitive work. We connect CRMs, ERPs, WhatsApp, and analytics into secure dashboards with audit trails, documentation, and training so your team can operate confidently.",
     gradient: "from-purple-500 to-purple-600",
     bgColor: "bg-purple-50",
     iconColor: "text-purple-600",
@@ -80,6 +88,9 @@ const services = [
     icon: TrendingUp,
     title: "Lead Generation",
     description: "Strategic lead generation campaigns to grow your customer base",
+    headline: "SEO & Lead Generation",
+    details:
+      "Global ServiceX combines technical SEO, content clusters, landing pages, and marketing automation to capture qualified Roorkee leads. We integrate every form, ad, and workflow into shared dashboards so sales teams can react instantly.",
     gradient: "from-orange-500 to-orange-600",
     bgColor: "bg-orange-50",
     iconColor: "text-orange-600",
@@ -98,6 +109,9 @@ const services = [
     icon: Palette,
     title: "Branding & Design",
     description: "Modern branding, logo, and design packages for your business",
+    headline: "Creative & Social Media Content",
+    details:
+      "Global ServiceX designers and content strategists keep your feeds consistent with scroll-stopping creatives, reels, and carousel systems. We deliver editable templates plus brand guardrails so in-house teams and partners never dilute your identity.",
     gradient: "from-pink-500 to-pink-600",
     bgColor: "bg-pink-50",
     iconColor: "text-pink-600",
@@ -116,6 +130,9 @@ const services = [
     icon: Megaphone,
     title: "Digital Marketing",
     description: "Result-driven digital marketing and growth campaigns",
+    headline: "Marketing Agency Services",
+    details:
+      "Global ServiceX runs omnichannel marketing—SEO, social, email, and automation—within one sprint cadence. Weekly insights, A/B tests, and budget recommendations help Roorkee brands scale sustainably while seeing exactly what drives revenue.",
     gradient: "from-red-500 to-red-600",
     bgColor: "bg-red-50",
     iconColor: "text-red-600",
@@ -124,7 +141,6 @@ const services = [
       "Social Media Marketing",
       "Content Marketing",
       "Email Campaigns",
-      "PPC Advertising",
       "Analytics & Reporting",
     ],
     technologies: ["Google Analytics", "SEMrush", "Mailchimp", "Hootsuite"],
@@ -134,6 +150,9 @@ const services = [
     icon: TrendingUp,
     title: "Growth Consulting",
     description: "Expert business and growth consulting for startups and SMEs",
+    headline: "Why Choose Global ServiceX?",
+    details:
+      "Our consulting squad maps KPIs, buyer journeys, tech stacks, and go-to-market plans so every initiative has a clear ROI. You get transparent pricing, proactive support, and a single partner who understands both code and campaigns.",
     gradient: "from-indigo-500 to-indigo-600",
     bgColor: "bg-indigo-50",
     iconColor: "text-indigo-600",
@@ -185,14 +204,15 @@ export default function Services() {
         <div className="text-center mb-12 sm:mb-16">
           <div className="inline-flex items-center px-3 py-2 sm:px-4 sm:py-2 bg-yellow-100 rounded-full text-yellow-800 text-xs sm:text-sm font-medium mb-4">
             <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-            Our Premium Services
+            Global ServiceX Solutions
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 px-4">
-            Comprehensive Digital Solutions for Your Business
+            Our Software & Marketing Services
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4">
-            We offer a comprehensive range of digital services to help your business grow and succeed in today's
-            competitive market with cutting-edge technology and proven strategies. Discover more at <Link href="/" className="text-yellow-600 underline font-semibold">Global Servicex</Link>.
+          We cover every digital touchpoint your Roorkee business needs: custom software, Android apps, high-converting
+          websites, branding, SEO, social campaigns, lead generation, automation, and AI copilots. One sprint-ready team
+          keeps product, design, engineering, and marketing aligned for faster launches.
           </p>
           {/* Animated gradient bar for visual appeal */}
           <div className="mx-auto mt-6 w-48 h-2 rounded-full bg-gradient-to-r from-yellow-400 via-pink-400 to-blue-400 animate-pulse transition-all duration-700"></div>
@@ -250,9 +270,14 @@ export default function Services() {
                     <CardDescription className="text-gray-700 mb-4 text-sm leading-relaxed">
                       {service.description}
                     </CardDescription>
-
                     {isExpanded && (
                       <div className="space-y-4 animate-fade-in">
+                        {service.headline && (
+                          <div className="space-y-2 border border-gray-200 rounded-2xl p-4 bg-white/60">
+                            <h2 className="text-lg font-semibold text-gray-900">{service.headline}</h2>
+                            <p className="text-gray-700 text-sm leading-relaxed">{service.details}</p>
+                          </div>
+                        )}
                         <div className="space-y-4">
                           <div>
                             <h4 className="font-bold text-gray-900 text-sm flex items-center mb-3">
@@ -345,9 +370,14 @@ export default function Services() {
                     <CardDescription className="text-gray-700 mb-4 text-base leading-relaxed">
                       {service.description}
                     </CardDescription>
-
                     {isExpanded && (
                       <div className="space-y-8 animate-fade-in">
+                        {service.headline && (
+                          <div className="space-y-3 border border-gray-200 rounded-3xl p-6 bg-white/70">
+                            <h2 className="text-2xl font-semibold text-gray-900">{service.headline}</h2>
+                            <p className="text-gray-700 text-base leading-relaxed">{service.details}</p>
+                          </div>
+                        )}
                         <div className="grid md:grid-cols-2 gap-8">
                           <div className="space-y-4">
                             <h4 className="font-bold text-gray-900 text-lg flex items-center">

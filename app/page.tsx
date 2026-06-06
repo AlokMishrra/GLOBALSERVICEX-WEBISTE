@@ -8,58 +8,22 @@ import Header from "@/components/header"
 import AnnouncementsBanner from "@/components/announcements-banner"
 
 export const metadata = {
-  title: "Global Servicex | Best Software Company in Roorkee, Uttarakhand | App Development & Web Solutions",
-  description: "Global Servicex is the #1 software company in Roorkee, Uttarakhand. We provide best app development, web development, AI solutions, and software services in India. Trusted by 500+ clients with 4.9/5 rating.",
+  title: "Global ServiceX – Best Software & Marketing Company Customers Love",
+  description:
+    "Global ServiceX is the trusted software & marketing company customers love for app development, website design, branding, SEO, and AI automation. Fast delivery and affordable pricing.",
   keywords: [
-    "Global Servicex",
-    "software company Roorkee",
-    "software company Uttarakhand", 
-    "best software company India",
-    "app development Roorkee",
-    "web development Uttarakhand",
-    "mobile app development",
-    "website development",
-    "AI solutions",
-    "automation services",
-    "digital marketing",
-    "tech company Roorkee",
-    "IT services Uttarakhand",
-    "software solutions",
-    "custom software development",
-    "e-commerce development",
-    "business automation",
-    "cloud solutions",
-    "data analytics",
-    "machine learning",
-    "artificial intelligence",
-    "blockchain development",
-    "cybersecurity services",
-    "Alok Mishra",
-    "globalservicex.in",
-    "top software company",
-    "best tech company",
-    "leading software firm",
-    "premium software services",
-    "innovative technology solutions",
-    "reliable software partner",
-    "professional development team",
-    "award winning software company",
-    "trusted technology partner",
-    "expert software developers",
-    "quality software solutions",
-    "affordable software services",
-    "fastest growing tech company",
-    "cutting edge technology",
-    "modern software development",
-    "scalable software solutions",
-    "enterprise software development",
-    "startup software solutions",
-    "SME software services",
-    "corporate software development"
+    "best software company in roorkee",
+    "software company roorkee",
+    "best marketing company in roorkee",
+    "digital marketing roorkee",
+    "website development roorkee",
+    "app development roorkee",
+    "global servicex"
   ],
   openGraph: {
-    title: "Global Servicex | Best Software Company in Roorkee, Uttarakhand",
-    description: "Global Servicex is the #1 software company in Roorkee, Uttarakhand. We provide best app development, web development, AI solutions, and software services in India.",
+    title: "Global ServiceX – Best Software & Marketing Company Customers Love",
+    description:
+      "Global ServiceX is the trusted software and marketing company customers love for software development, app development, website design, SEO, and AI automation.",
     url: "https://globalservicex.in",
     siteName: "Global Servicex",
     images: [
@@ -67,7 +31,7 @@ export const metadata = {
         url: "https://globalservicex.in/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Global Servicex - Best Software Company in Roorkee, Uttarakhand",
+        alt: "Global ServiceX – Best Software & Marketing Company Customers Love",
       },
     ],
     locale: "en_IN",
@@ -75,8 +39,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Global Servicex | Best Software Company in Roorkee, Uttarakhand",
-    description: "Global Servicex is the #1 software company in Roorkee, Uttarakhand. We provide best app development, web development, AI solutions, and software services in India.",
+    title: "Global ServiceX – Best Software & Marketing Company Customers Love",
+    description:
+      "Software, marketing, branding, website, SEO & app development customers love.",
     images: ["https://globalservicex.in/og-image.jpg"],
   },
   alternates: {
@@ -94,11 +59,11 @@ export default function Home() {
         </div>
       </div>
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center hidden">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-3">
-          Welcome to Global Servicex – India's Fastest Growing Tech & Freelance Platform
-        </h1>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-3">
+          Global ServiceX – Best Software & Marketing Company
+        </h2>
         <p className="text-base sm:text-lg text-gray-700 max-w-2xl mx-auto mb-6">
-          Global Servicex empowers businesses with innovative digital solutions, including web development, app development, digital marketing, and growth consulting. Join thousands of satisfied clients who trust Global Servicex for their technology and business growth needs.
+          Global ServiceX empowers Roorkee businesses with high-impact app development, web design, branding, AI, and digital growth programs that keep technology and marketing perfectly aligned.
         </p>
       </section>
       <Hero />

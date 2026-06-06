@@ -15,32 +15,36 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className="pt-20 pb-12 sm:pb-16 bg-gradient-to-br from-yellow-50 via-white to-blue-50 overflow-hidden relative">
+    <section className="pt-1 sm:pt-1 pb-1 sm:pb-14 bg-gradient-to-br from-yellow-50 via-white to-blue-50 overflow-hidden relative" id="hero">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-20 -right-20 sm:-top-40 sm:-right-40 w-40 h-40 sm:w-80 sm:h-80 bg-yellow-200 rounded-full opacity-20 animate-pulse"></div>
         <div className="absolute -bottom-20 -left-20 sm:-bottom-40 sm:-left-40 w-48 h-48 sm:w-96 sm:h-96 bg-blue-200 rounded-full opacity-20 animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/4 w-16 h-16 sm:w-32 sm:h-32 bg-green-200 rounded-full opacity-10 animate-bounce"></div>
+        <div className="absolute top-1/2 left-1/4 w-12 h-12 sm:w-24 sm:h-24 bg-green-200 rounded-full opacity-10 animate-bounce"></div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-4 lg:gap-4 items-center">
           {/* Content Section */}
-          <div className="space-y-6 sm:space-y-8 animate-fade-in-up text-center lg:text-left">
-            <div className="space-y-4">
-              <div className="inline-flex items-center px-3 py-2 sm:px-4 sm:py-2 bg-yellow-100 rounded-full text-yellow-800 text-xs sm:text-sm font-medium mb-4">
+          <div className="space-y-5 sm:space-y-7 animate-fade-in-up text-center lg:text-left">
+            <div className="space-y-3">
+            <div className="inline-flex items-center px-3 py-1 sm:px-4 sm:py-1.5 bg-yellow-100 rounded-full text-yellow-800 text-xs sm:text-sm font-medium mb-3">
                 <Zap className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-                #1 Digital Solutions Provider
+                Roorkee's Growth Partner
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                Grow Your Business with{" "}
-                <span className="text-yellow-600 relative">
-                  Global Servicex
+                Global ServiceX – Best Software & Marketing Company{" "}
+                <span className="text-yellow-600 whitespace-nowrap relative inline-block">
+                  Loved by{" "}
+                  <span className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
+                    Clients
+                  </span>
                   {showClientOnly && (
                     <svg
                       className="absolute -bottom-1 sm:-bottom-2 left-0 w-full h-2 sm:h-3"
                       viewBox="0 0 300 12"
                       fill="none"
+                      preserveAspectRatio="none"
                     >
                       <path
                         d="M1 6C50 1 100 11 150 6C200 1 250 11 299 6"
@@ -53,8 +57,9 @@ export default function Hero() {
                 </span>
               </h1>
               <p className="text-base sm:text-lg lg:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                We provide comprehensive digital solutions including web development, app development, software
-                solutions, lead generation, branding, marketing, and growth counseling to help your business thrive.
+                We unite modern software engineering, app development, website design, branding, automation, and digital
+                marketing so Roorkee businesses grow faster with one accountable partner. Every sprint aligns technology,
+                creative, and lead generation KPIs so you see measurable revenue impact.
               </p>
             </div>
 
@@ -71,28 +76,28 @@ export default function Hero() {
             </div>
 
             {/* Stats - Mobile Optimized */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-4 sm:pt-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-2 sm:pt-4">
               <div className="flex items-center justify-center lg:justify-start space-x-2 bg-white/50 rounded-lg p-3 sm:p-0 sm:bg-transparent">
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 fill-current" />
                   ))}
                 </div>
-                <span className="text-gray-700 font-semibold text-sm sm:text-base">4.9/5</span>
+                <span className="text-gray-700 font-semibold text-sm sm:text-base">4+ Years Experience</span>
               </div>
               <div className="flex items-center justify-center lg:justify-start space-x-2 bg-white/50 rounded-lg p-3 sm:p-0 sm:bg-transparent">
                 <Users className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500" />
-                <span className="text-gray-700 font-semibold text-sm sm:text-base">500+ Clients</span>
+                <span className="text-gray-700 font-semibold text-sm sm:text-base">50+ Successful Projects</span>
               </div>
               <div className="flex items-center justify-center lg:justify-start space-x-2 bg-white/50 rounded-lg p-3 sm:p-0 sm:bg-transparent">
                 <Award className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500" />
-                <span className="text-gray-700 font-semibold text-sm sm:text-base">Award Winning</span>
+                <span className="text-gray-700 font-semibold text-sm sm:text-base">Fast Delivery & Support</span>
               </div>
             </div>
           </div>
 
           {/* Visual Section - Mobile Optimized */}
-          <div className="relative animate-fade-in-right mt-8 lg:mt-0">
+          <div className="relative animate-fade-in-right mt-6 lg:mt-0">
             {/* Main illustration */}
             <div className="relative z-10 bg-gradient-to-br from-white to-gray-50 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-xl sm:shadow-2xl">
               <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6">

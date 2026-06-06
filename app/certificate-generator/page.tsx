@@ -1,6 +1,6 @@
 const CertificateGeneratorPage = () => (
   <iframe
-    src="/certificate-generator/index.html"
+    src="https://globalcertificates.vercel.app"
     style={{ width: '100vw', height: '100vh', border: 'none' }}
     title="Certificate Generator"
   />

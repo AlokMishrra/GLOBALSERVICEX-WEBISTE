@@ -6,14 +6,167 @@ import { Toaster } from "@/components/ui/toaster"
 import dynamic from "next/dynamic"
 import CareerPopup from "@/components/career-popup"
 import { Analytics } from "@vercel/analytics/next"
+import Script from "next/script"
 
 const inter = Inter({ subsets: ["latin"] })
 
 const Chatbot = dynamic(() => import("@/components/chatbot"), { ssr: false })
 
+const BUSINESS_INFO = {
+  name: "Global ServiceX",
+  alternateName: "Global Servicex",
+  url: "https://globalservicex.in",
+  logo: "https://globalservicex.in/og-image.jpg",
+  image: "https://globalservicex.in/og-image.jpg",
+  phone: "+91 7248316506",
+  address: {
+    streetAddress: "Dehradun Road",
+    addressLocality: "Roorkee",
+    addressRegion: "Uttarakhand",
+    postalCode: "247667",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    "https://www.instagram.com/globalservices369",
+    "https://www.linkedin.com/in/alokmishra-globalservices",
+    "https://www.facebook.com/globalservicex",
+    "https://twitter.com/globalservicex",
+  ],
+}
+
+const schemaOrganization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: BUSINESS_INFO.name,
+  alternateName: BUSINESS_INFO.alternateName,
+  url: BUSINESS_INFO.url,
+  logo: BUSINESS_INFO.logo,
+  image: BUSINESS_INFO.image,
+  description:
+    "Global ServiceX is Roorkee's trusted partner for software development, app development, branding, automation, and digital marketing.",
+  telephone: BUSINESS_INFO.phone,
+  address: {
+    "@type": "PostalAddress",
+    ...BUSINESS_INFO.address,
+  },
+  sameAs: BUSINESS_INFO.sameAs,
+  foundingDate: "2020",
+  founder: {
+    "@type": "Person",
+    name: "Alok Mishra",
+    jobTitle: "Founder & CEO",
+    url: "https://globalservicex.in/alok-mishra-founder",
+  },
+}
+
+const schemaLocalBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: BUSINESS_INFO.name,
+  url: BUSINESS_INFO.url,
+  telephone: BUSINESS_INFO.phone,
+  logo: BUSINESS_INFO.logo,
+  address: {
+    "@type": "PostalAddress",
+    ...BUSINESS_INFO.address,
+  },
+  areaServed: {
+    "@type": "City",
+    name: "Roorkee",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:00",
+      closes: "19:00",
+    },
+  ],
+  sameAs: BUSINESS_INFO.sameAs,
+}
+
+const schemaWebsite = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Global ServiceX",
+  url: BUSINESS_INFO.url,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${BUSINESS_INFO.url}/?s={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
+}
+
+const schemaService = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Software Development, App Development, Website Design, Digital Marketing, Branding",
+  provider: {
+    "@type": "Organization",
+    name: BUSINESS_INFO.name,
+    url: BUSINESS_INFO.url,
+    telephone: BUSINESS_INFO.phone,
+    address: {
+      "@type": "PostalAddress",
+      ...BUSINESS_INFO.address,
+    },
+  },
+  areaServed: {
+    "@type": "GeoCircle",
+    geoMidpoint: {
+      "@type": "GeoCoordinates",
+      latitude: 29.8668,
+      longitude: 77.8781,
+    },
+    geoRadius: 100000,
+  },
+}
+
+const schemaFAQ = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What services does Global ServiceX provide?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Global ServiceX combines software development, mobile app development, website design, branding, SEO, paid marketing, and AI automation so Roorkee businesses get end-to-end digital growth support.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How fast can projects start?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Discovery workshops begin within five business days, after which we align on KPIs, assign the squad, and start sprint planning for delivery.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do you offer post-launch support?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, every engagement includes structured hypercare, performance monitoring, documentation, and optional retainers for new features or marketing experiments.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can you collaborate with our internal team?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We embed with founders, marketing teams, and IT departments using shared roadmaps, repositories, and analytics dashboards to keep everyone aligned.",
+      },
+    },
+  ],
+}
+
+const schemaBlocks = [schemaOrganization, schemaLocalBusiness, schemaWebsite, schemaService, schemaFAQ]
+
 export const metadata: Metadata = {
-  title: "Global Servicex | Best Software Company in Roorkee, Uttarakhand | App Development & Web Solutions",
-  description: "Global Servicex is the #1 software company in Roorkee, Uttarakhand. We provide best app development, web development, AI solutions, and software services in India. Trusted by 500+ clients with 4.9/5 rating.",
+  title: "Global ServiceX – Best Software & Marketing Company Customers Love",
+  description:
+    "Global ServiceX is the trusted software & marketing company customers love for app development, website design, branding, SEO and AI automation services. Fast delivery and affordable pricing.",
   keywords: [
     "Global Servicex",
     "Global Services",
@@ -80,14 +233,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://globalservicex.in",
     siteName: "Global Servicex",
-    title: "Global Servicex | Best Software Company in Roorkee, Uttarakhand | App Development & Web Solutions",
-    description: "Global Servicex is the #1 software company in Roorkee, Uttarakhand. We provide best app development, web development, AI solutions, and software services in India. Trusted by 500+ clients with 4.9/5 rating.",
+    title: "Global ServiceX – Best Software & Marketing Company Customers Love",
+    description:
+      "Global ServiceX is the software and marketing company customers love for software development, app development, website design, SEO, and AI automation.",
     images: [
       {
         url: "https://globalservicex.in/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Global Servicex - Best Software Company in Roorkee, Uttarakhand",
+        alt: "Global ServiceX – Best Software & Marketing Company Customers Love",
         type: "image/jpeg"
       }
     ]
@@ -96,8 +250,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@globalservicex",
     creator: "@alokmishra_gs",
-    title: "Global Servicex | Best Software Company in Roorkee, Uttarakhand",
-    description: "Global Servicex is the #1 software company in Roorkee, Uttarakhand. We provide best app development, web development, AI solutions, and software services in India.",
+    title: "Global ServiceX – Best Software & Marketing Company Customers Love",
+    description:
+      "Software, marketing, branding, website, SEO & app development customers love.",
     images: ["https://globalservicex.in/og-image.jpg"]
   },
   icons: {
@@ -124,116 +279,6 @@ export const metadata: Metadata = {
   },
   category: "Technology",
   classification: "Software Development Company",
-  other: {
-    "application/ld+json": JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Global Servicex",
-      "alternateName": "Global Services",
-      "url": "https://globalservicex.in",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://globalservicex.in/logo.jpg",
-        "width": 300,
-        "height": 300
-      },
-      "image": "https://globalservicex.in/og-image.jpg",
-      "description": "Global Servicex is the leading software development company in Roorkee, Uttarakhand, India. We specialize in app development, web development, AI solutions, automation services, and digital marketing. Trusted by 500+ clients with 4.9/5 rating.",
-      "foundingDate": "2020",
-      "founder": {
-        "@type": "Person",
-        "name": "Alok Mishra",
-        "jobTitle": "Founder & CEO",
-        "url": "https://globalservicex.in/alok-mishra-founder"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Roorkee",
-        "addressLocality": "Roorkee",
-        "addressRegion": "Uttarakhand",
-        "addressCountry": "IN"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+91-XXXXXXXXXX",
-        "contactType": "customer service",
-        "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi"]
-      },
-      "sameAs": [
-        "https://www.instagram.com/globalservices369",
-        "https://www.linkedin.com/in/alokmishra-globalservices",
-        "https://www.facebook.com/globalservicex",
-        "https://twitter.com/globalservicex"
-      ],
-      "serviceArea": {
-        "@type": "GeoCircle",
-        "geoMidpoint": {
-          "@type": "GeoCoordinates",
-          "latitude": 29.8668,
-          "longitude": 77.8781
-        },
-        "geoRadius": "1000000"
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Software Development Services",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Mobile App Development",
-              "description": "iOS and Android app development services"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Web Development",
-              "description": "Custom website and web application development"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "AI Solutions",
-              "description": "Artificial Intelligence and Machine Learning solutions"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Automation Services",
-              "description": "Business process automation and workflow optimization"
-            }
-          }
-        ]
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "500",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "knowsAbout": [
-        "Software Development",
-        "Mobile App Development",
-        "Web Development",
-        "Artificial Intelligence",
-        "Machine Learning",
-        "Automation",
-        "Digital Marketing",
-        "E-commerce Development",
-        "Cloud Solutions",
-        "Data Analytics"
-      ]
-    })
-  }
 }
 
 export default function RootLayout({
@@ -251,6 +296,38 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#fbbf24" />
+        <meta name="title" content="Global ServiceX – Best Software & Marketing Company Customers Love" />
+        <meta
+          name="description"
+          content="Global ServiceX is Roorkee’s leading software & marketing company offering app development, website design, branding, SEO and AI automation services. Fast delivery and affordable pricing."
+        />
+        <meta
+          name="keywords"
+          content="best software company in roorkee, software company roorkee, best marketing company in roorkee, digital marketing roorkee, website development roorkee, app development roorkee, global servicex"
+        />
+        <link rel="canonical" href="https://globalservicex.in/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://globalservicex.in/" />
+        <meta property="og:title" content="Global ServiceX – Best Software & Marketing Company Customers Love" />
+        <meta
+          property="og:description"
+          content="Roorkee’s best software and marketing company offering software development, app development, website design, SEO, and AI automation."
+        />
+        <meta property="og:image" content="https://globalservicex.in/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="twitter:title" content="Global ServiceX – Best Software & Marketing Company Customers Love" />
+        <meta property="twitter:description" content="Software, marketing, branding, website, SEO & app development in Roorkee." />
+        <meta property="twitter:image" content="https://globalservicex.in/og-image.jpg" />
+        <Script src="/script.js" strategy="afterInteractive" defer />
+        {schemaBlocks.map((schema, index) => (
+          <Script
+            key={`schema-${index}`}
+            id={`schema-${index}`}
+            type="application/ld+json"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          />
+        ))}
       </head>
       <body className={inter.className}>
         {children}

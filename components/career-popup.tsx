@@ -17,7 +17,7 @@ export default function CareerPopup() {
   useEffect(() => {
     if (!showVerify) return;
     function handleMessage(event: MessageEvent) {
-      if (event.origin !== 'https://globalcertificate.vercel.app') return;
+      if (event.origin !== 'https://globalcertificates.vercel.app') return;
       if (event.data && event.data.type === 'resize' && event.data.height) {
         setIframeHeight(event.data.height + 'px');
       }
@@ -55,7 +55,7 @@ export default function CareerPopup() {
             <button onClick={handleCloseVerify} className="absolute top-4 right-6 text-gray-500 hover:text-red-500 text-3xl font-bold z-10 bg-white bg-opacity-80 rounded-full px-3 py-1 shadow-lg">&times;</button>
             <iframe
               ref={iframeRef}
-              src="https://globalcertificate.vercel.app/"
+              src="https://globalcertificates.vercel.app/"
               title="Verify Certificate"
               className="w-full h-full border-0 flex-1"
               style={{ height: '100vh', minHeight: '100vh', maxHeight: '100vh', transition: 'none' }}

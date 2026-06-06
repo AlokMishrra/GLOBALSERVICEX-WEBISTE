@@ -9,21 +9,24 @@ const testimonials = [
     company: "TechStart Solutions",
     image: "/placeholder.svg?height=80&width=80",
     rating: 5,
-    text: "Global Servicex transformed our business with their exceptional web development and marketing services. Our online presence has grown tremendously!",
+    text:
+      "Global ServiceX rebuilt our SaaS platform, automated the onboarding journey, and launched SEO campaigns that now bring 60% of our qualified demos. Their sprint reports keep everyone aligned.",
   },
   {
     name: "Priya Sharma",
     company: "Fashion Hub",
     image: "/placeholder.svg?height=80&width=80",
     rating: 5,
-    text: "The team at Global Servicex is incredibly professional. They helped us build a beautiful e-commerce platform that increased our sales by 300%.",
+    text:
+      "We needed an eCommerce app plus social content that felt premium. The Global ServiceX team delivered both in record time and even trained our staff to handle future product drops.",
   },
   {
     name: "Amit Patel",
     company: "Digital Innovations",
     image: "/placeholder.svg?height=80&width=80",
     rating: 5,
-    text: "Their growth counseling services provided us with valuable insights. We implemented their strategies and saw immediate improvements in our business metrics.",
+    text:
+      "Their consultants integrated our CRM, WhatsApp, and billing tools, giving sales a single truth and freeing up 20 hours a week. Marketing dashboards finally show ROI we can trust.",
   },
 ]
 

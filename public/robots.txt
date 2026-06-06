@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.globalservicex.in/sitemap.xml 
+Sitemap: https://globalservicex.in/sitemap.xml
+Sitemap: https://globalservicex.in/sitemap-pages.xml
+Sitemap: https://globalservicex.in/sitemap-services.xml
+Sitemap: https://globalservicex.in/sitemap-location.xml
+Sitemap: https://globalservicex.in/sitemap-blog.xml
+Sitemap: https://globalservicex.in/sitemap-images.xml

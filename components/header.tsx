@@ -35,8 +35,8 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="w-full bg-white shadow-sm sticky top-0 z-40">
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-20 relative">
+    <header className="w-full bg-white shadow-sm sticky top-2 z-40">
+      <div className="container mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-12 sm:h-14 lg:h-15 relative py-1">
         <div className="flex-1 flex justify-center items-center">
           {/* Logo */}
           <button onClick={() => router.push('/')} className="flex items-center gap-2 group focus:outline-none">
